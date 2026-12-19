@@ -6,5 +6,5 @@ export const site = {
   github: 'https://github.com/ushabti-io',
   personal: 'https://edkarlsson.github.io/',
   /** Contract inquiries. Leave empty until the address is confirmed. */
-  email: '',
+  email: 'erik@nano-nimbus.tech',
 };

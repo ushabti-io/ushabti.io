@@ -28,6 +28,8 @@ In Squarespace Domains, ushabti.io, DNS, Custom records. Values from [Managing a
 
 Remove any Squarespace default A, CNAME or parking records on `@` and `www` first, or they will conflict.
 
+Leave the Google Workspace records alone: the MX records and the TXT records (domain verification, SPF, DKIM) are for mail and do not conflict with the records above. A domain can hold A, AAAA, MX and TXT records on `@` at the same time.
+
 ## 4. Set the custom domain
 
 Settings, Pages, Custom domain: `ushabti.io`. `public/CNAME` already holds it. Once the DNS check passes, tick **Enforce HTTPS** (the certificate can take up to an hour).
