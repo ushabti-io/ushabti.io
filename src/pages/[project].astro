@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
+import Endorsement from '../components/Endorsement.astro';
+import { projects, type Project } from '../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { project: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+<Base title={project.name} description={project.line}>
+  <article style={`--accent: var(${project.accent})`}>
+    <header class="head dots">
+      <div class="wrap">
+        <Endorsement />
+        <h1><span class="glyph"><Glyph name={project.glyph} size={44} /></span>{project.name}</h1>
+        <p class="lead">{project.line}</p>
+        {project.links.length > 0 && (
+          <ul class="links">
+            {project.links.map((link, i) => (
+              <li><a class={i === 0 ? 'btn btn-primary' : 'btn btn-secondary'} href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </header>
+
+    <div class="wrap narrow body">
+      <aside class="status" aria-label="Status">
+        <p class="eyebrow">Status</p>
+        <p>{project.statusNote}</p>
+      </aside>
+
+      <section>
+        <h2>{project.featuresHeading}</h2>
+        <ul class="features">
+          {project.features.map((f) => <li>{f}</li>)}
+        </ul>
+      </section>
+
+      {project.tryIt && (
+        <section>
+          <h2>Try it</h2>
+          <p class="muted">{project.tryIt.note}</p>
+          <pre><code>{project.tryIt.code}</code></pre>
+        </section>
+      )}
+
+      {project.license && <p class="muted">License: {project.license}.</p>}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { padding: var(--space-16) 0; border-bottom: 1px solid var(--line); }
+  h1 { display: flex; align-items: center; gap: var(--space-4); color: var(--accent); margin-top: var(--space-4); }
+  .glyph { display: inline-flex; }
+  .links { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .body section { margin-top: var(--space-16); }
+  .status {
+    margin-top: var(--space-12);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: var(--space-4) var(--space-6);
+  }
+  .status p:last-child { margin: 0; }
+  .features { padding-left: 1.2em; }
+  .features li { margin-bottom: var(--space-3); }
+  .features li::marker { color: var(--accent); }
+  .body > p { margin-top: var(--space-12); }
+</style>

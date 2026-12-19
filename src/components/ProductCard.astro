@@ -1,0 +1,38 @@
+---
+import type { Project } from '../data/projects';
+import Glyph from './Glyph.astro';
+import Endorsement from './Endorsement.astro';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+<a class="card" href={`/${project.slug}/`} style={`--accent: var(${project.accent})`}>
+  <span class="glyph"><Glyph name={project.glyph} /></span>
+  <h3>{project.name}</h3>
+  <p class="line">{project.line}</p>
+  <span class="chip">{project.status}</span>
+  <span class="foot"><Endorsement /></span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 120ms ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .glyph { color: var(--accent); display: inline-flex; }
+  h3 { margin: 0; color: var(--accent); }
+  .line { color: var(--ink-muted); margin: 0; flex: 1; }
+  .chip { align-self: flex-start; }
+  .foot { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+</style>

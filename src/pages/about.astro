@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About" description="Why the studio is called Ushabti, and how its tools are built.">
+  <div class="wrap narrow page">
+    <p class="eyebrow">About</p>
+    <h1>Small figures that <span class="gold">answer</span></h1>
+    <p class="lead">An ushabti was a small funerary figure from ancient Egypt, buried to do work on its owner's behalf. When the owner was summoned to labour, the figure answered "Here am I" and took their place.</p>
+    <p>The studio takes the idea, not the iconography: tools that do a job for you and leave a record you can read. The first project, the DevOps agent harness, carries the name and most of the vocabulary: a spell defines an agent, a summons is a unit of work, and papyrus is the audit log.</p>
+    <p>Everything is built in the open on <a href={site.github}>GitHub</a>. Each project says plainly what works today and what does not yet.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: var(--space-16); }
+  .page h1 { margin-bottom: var(--space-6); }
+</style>
