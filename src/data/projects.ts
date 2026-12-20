@@ -1,7 +1,7 @@
 // One place for every project's copy and status. Status lines go stale:
 // update them here when a project releases.
 
-export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'deck';
+export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'ammit' | 'deck';
 
 export interface Link {
   label: string;
@@ -135,6 +135,34 @@ uv run systemone-gateway --config models.yaml   # http://127.0.0.1:8700`,
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/writ' }],
     license: 'MIT or Apache 2.0',
+  },
+  {
+    slug: 'ammit',
+    name: 'ammit',
+    glyph: 'ammit',
+    accent: '--product-ammit',
+    line: 'Pull request review with a model that runs on your own machine.',
+    status: '0.1.0',
+    statusNote:
+      'Version 0.1.0, installed from GitHub; it is not on PyPI. GitHub is the only code host it supports today.',
+    featuresHeading: 'What it does',
+    features: [
+      'Reviews a working tree or a GitHub pull request with any OpenAI-compatible server: llama-server, Ollama, LM Studio, vLLM, or a router in front of them.',
+      'Sizes the review to the change: a docs-only PR gets a docs check in a few minutes; a large change to sensitive paths gets every pass.',
+      'Checks facts without a model: links and anchors that do not resolve, paths that do not exist, docs still naming an old version, a missing CHANGELOG entry.',
+      'Refuses a router\'s auto model, so your code does not fail over to a cloud provider, and flags any reply served by a different model.',
+      'ammit watch reviews new pull requests from authors you trust, on a launchd or systemd timer.',
+      'ammit eval turns review comments already left on your past PRs into an answer key and scores each model against it.',
+    ],
+    tryIt: {
+      note: 'Python 3.10 or later, standard library only. Point it at your server, then review the working tree. The dev pass never posts.',
+      code: `uv tool install git+https://github.com/ushabti-io/ammit
+export REVIEW_BASE_URL=http://localhost:8080/v1
+export REVIEW_MODEL=<your model id>
+ammit dev`,
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/ammit' }],
+    license: 'Apache 2.0',
   },
   {
     slug: 'sigil',
