@@ -1,7 +1,7 @@
 // One place for every project's copy and status. Status lines go stale:
 // update them here when a project releases.
 
-export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'ammit' | 'deck';
+export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'ammit' | 'deben' | 'deck';
 
 export interface Link {
   label: string;
@@ -163,6 +163,31 @@ ammit dev`,
     },
     links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/ammit' }],
     license: 'Apache 2.0',
+  },
+  {
+    slug: 'deben',
+    name: 'deben',
+    glyph: 'deben',
+    accent: '--product-deben',
+    line: 'Benchmarks local models on your own tasks before they get real work.',
+    status: 'Pre-release; nothing new run yet',
+    statusNote:
+      'Pre-release. The suites and past results are copied in and imported into one table, and the runner plans jobs with --dry-run. Nothing new has been run with it yet.',
+    featuresHeading: 'What it will do',
+    features: [
+      'One manifest of every local model build: format, path, role (chat or decision), tier and draft files.',
+      'One runner for every suite: speed, speculative decoding, knowledge, use-case tasks, code review and decision models.',
+      'One results table, with past results imported and tagged so new runs never overwrite them.',
+      'Measures each model on its fastest engine and config, and records the engine version.',
+      'Never benchmarks through a router\'s auto model, so a run cannot fail over to another provider.',
+    ],
+    tryIt: {
+      note: 'Plan every job for the models on disk. A dry run loads nothing.',
+      code: `git clone https://github.com/ushabti-io/deben.git && cd deben
+uv sync
+uv run python -m deben.run --dry-run`,
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/deben' }],
   },
   {
     slug: 'sigil',

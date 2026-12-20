@@ -5,13 +5,14 @@ import locus from '../assets/glyphs/locus.svg';
 import gateway from '../assets/glyphs/gateway.svg';
 import writ from '../assets/glyphs/writ.svg';
 import ammit from '../assets/glyphs/ammit.svg';
+import deben from '../assets/glyphs/deben.svg';
 import deck from '../assets/glyphs/deck.svg';
 
 interface Props {
   name: Glyph;
   size?: number;
 }
-const glyphs = { feather, locus, gateway, writ, ammit, deck };
+const glyphs = { feather, locus, gateway, writ, ammit, deben, deck };
 const { name, size = 28 } = Astro.props;
 const Icon = glyphs[name];
 ---
