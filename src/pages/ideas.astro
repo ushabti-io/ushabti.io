@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Share an idea" description="Ushabti is built for fun. Send an idea for a fun project.">
+  <div class="wrap narrow page">
+    <p class="eyebrow">Share an idea</p>
+    <h1>Got a fun project <span class="gold">idea?</span></h1>
+    <p class="lead">Ushabti is one engineer's side project, built for fun. If something here gives you an idea for a tool worth building, I would like to hear it.</p>
+    <h2>Ideas I enjoy</h2>
+    <ul>
+      <li>Homelab and infrastructure: Kubernetes, GitOps, infrastructure as code, observability.</li>
+      <li>AI tooling: agent harnesses, MCP servers, local model serving.</li>
+      <li>Developer tools that make daily work faster or more fun.</li>
+    </ul>
+    <div class="cta">
+      {site.email && <a class="btn btn-primary" href={`mailto:${site.email}`}>Email {site.email}</a>}
+      <a class={site.email ? 'btn btn-secondary' : 'btn btn-primary'} href={site.github}>See the projects on GitHub</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: var(--space-16); }
+  .page h2 { margin-top: var(--space-12); }
+  .page li { margin-bottom: var(--space-2); }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); }
+</style>

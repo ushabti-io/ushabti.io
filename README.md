@@ -19,7 +19,7 @@ npm run preview  # serve dist/
 |---|---|
 | `src/data/projects.ts` | Every project's copy, status, links and quick start. Update a status here when a project releases. |
 | `src/data/site.ts` | Tagline, description and contact links |
-| `src/pages/` | Home, one page per project (`[project].astro`), About, Work with me, 404 |
+| `src/pages/` | Home, one page per project (`[project].astro`), About, Share an idea, 404 |
 | `src/styles/tokens.css` | Brand tokens (Gilded Slate), copied from the brand kit; dark by default, light with `data-theme="light"` |
 | `src/assets/` | Logo and glyph SVGs from the brand kit, inlined at build time |
 | `public/` | `CNAME`, favicon, avatar and social card |
