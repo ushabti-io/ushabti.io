@@ -188,6 +188,7 @@ uv sync
 uv run python -m deben.run --dry-run`,
     },
     links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/deben' }],
+    license: 'Apache 2.0',
   },
   {
     slug: 'sigil',
