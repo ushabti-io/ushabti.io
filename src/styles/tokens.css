@@ -18,6 +18,8 @@
   --product-locus: #7fd1c1;
   --product-gateway: #c4a6ff;
   --product-writ: #ff9e7a;
+  --product-ammit: #f29ac8;
+  --product-deben: #86d0f5;
   --product-sigil: #9fd36b;
   --space-1: 4px;
   --space-2: 8px;
@@ -56,5 +58,7 @@
   --product-locus: #1d6f62;
   --product-gateway: #6a48c0;
   --product-writ: #a8461f;
+  --product-ammit: #a3306f;
+  --product-deben: #1b6a95;
   --product-sigil: #46701c;
 }

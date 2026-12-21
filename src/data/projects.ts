@@ -1,7 +1,7 @@
 // One place for every project's copy and status. Status lines go stale:
 // update them here when a project releases.
 
-export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'deck';
+export type Glyph = 'feather' | 'locus' | 'gateway' | 'writ' | 'ammit' | 'deben' | 'deck';
 
 export interface Link {
   label: string;
@@ -135,6 +135,59 @@ uv run systemone-gateway --config models.yaml   # http://127.0.0.1:8700`,
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/writ' }],
     license: 'MIT or Apache 2.0',
+  },
+  {
+    slug: 'ammit',
+    name: 'ammit',
+    glyph: 'ammit',
+    accent: '--product-ammit',
+    line: 'Pull request review with a model that runs on your own machine.',
+    status: '0.1.0',
+    statusNote:
+      'Version 0.1.0, installed from GitHub; it is not on PyPI. GitHub is the only code host it supports today.',
+    featuresHeading: 'What it does',
+    features: [
+      'Reviews a working tree or a GitHub pull request with any OpenAI-compatible server: llama-server, Ollama, LM Studio, vLLM, or a router in front of them.',
+      'Sizes the review to the change: a docs-only PR gets a docs check in a few minutes; a large change to sensitive paths gets every pass.',
+      'Checks facts without a model: links and anchors that do not resolve, paths that do not exist, docs still naming an old version, a missing CHANGELOG entry.',
+      'Refuses a router\'s auto model, so your code does not fail over to a cloud provider, and flags any reply served by a different model.',
+      'ammit watch reviews new pull requests from authors you trust, on a launchd or systemd timer.',
+      'ammit eval turns review comments already left on your past PRs into an answer key and scores each model against it.',
+    ],
+    tryIt: {
+      note: 'Python 3.10 or later, standard library only. Point it at your server, then review the working tree. The dev pass never posts.',
+      code: `uv tool install git+https://github.com/ushabti-io/ammit
+export REVIEW_BASE_URL=http://localhost:8080/v1
+export REVIEW_MODEL=<your model id>
+ammit dev`,
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/ammit' }],
+    license: 'Apache 2.0',
+  },
+  {
+    slug: 'deben',
+    name: 'deben',
+    glyph: 'deben',
+    accent: '--product-deben',
+    line: 'Benchmarks local models on your own tasks before they get real work.',
+    status: 'Pre-release; nothing new run yet',
+    statusNote:
+      'Pre-release. The suites and past results are copied in and imported into one table, and the runner plans jobs with --dry-run. Nothing new has been run with it yet.',
+    featuresHeading: 'What it will do',
+    features: [
+      'One manifest of every local model build: format, path, role (chat or decision), tier and draft files.',
+      'One runner for every suite: speed, speculative decoding, knowledge, use-case tasks, code review and decision models.',
+      'One results table, with past results imported and tagged so new runs never overwrite them.',
+      'Measures each model on its fastest engine and config, and records the engine version.',
+      'Never benchmarks through a router\'s auto model, so a run cannot fail over to another provider.',
+    ],
+    tryIt: {
+      note: 'Plan every job for the models on disk. A dry run loads nothing.',
+      code: `git clone https://github.com/ushabti-io/deben.git && cd deben
+uv sync
+uv run python -m deben.run --dry-run`,
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/ushabti-io/deben' }],
   },
   {
     slug: 'sigil',
